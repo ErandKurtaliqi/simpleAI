@@ -11,11 +11,11 @@ class Score:
 
 
 KEYWORDS = {
-    "Relevance": ["problem", "users", "audience", "brief", "pain"],
-    "Feasibility": ["mvp", "buildable", "constraints", "demo", "weekend"],
-    "Agentic Design": ["agent", "workflow", "state", "tool", "memory"],
-    "Evaluation": ["score", "risk", "failure", "reliability", "quality"],
-    "Course Readiness": ["gemini", "offline", "report", "readiness", "reproducible"],
+    "Personalization": ["goal", "learner", "level", "hours", "learning style"],
+    "Feasibility": ["weekly", "schedule", "duration", "hours", "realistic"],
+    "Practice Quality": ["practice", "task", "checkpoint", "artifact", "review"],
+    "Agentic Design": ["agent", "memory", "tool", "workflow", "shared"],
+    "Progress Evaluation": ["score", "risk", "milestone", "progress", "failure"],
 }
 
 

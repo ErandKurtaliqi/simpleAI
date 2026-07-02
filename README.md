@@ -1,27 +1,37 @@
-# AI Agents Course Copilot
+# StudyFlow AI: A Multi-Agent System for Personalized Learning Plans
 
-An AI-agent project for the Kaggle / Google **5-Day AI Agents Intensive** style assignment.
+StudyFlow AI is a Gemini-ready multi-agent learning assistant that helps students create personalized study plans based on their goal, current level, available time, preferred learning style, and constraints.
 
-The app uses a team of specialized agents to turn a rough AI project idea into a practical build plan, evaluation scorecard, tool trace, risk review, and short pitch. It is ready for Gemini through the Google Gen AI SDK, but it also includes deterministic demo mode so the project works without an API key.
+Instead of producing a generic study recommendation, the app uses a team of specialized agents, shared memory, tool traces, evaluation scoring, and report export to create a structured learning roadmap.
 
 ## Why This Fits The Assignment
 
-- Shows multiple specialized agents instead of one generic prompt
+- Uses multiple specialized agents instead of one generic prompt
 - Maintains shared memory across the agent workflow
 - Uses explicit tool-like functions with traceable outputs
-- Includes an automated readiness check for agents, tools, memory, evaluation, Gemini setup, and reproducibility
-- Produces a transparent scorecard for relevance, feasibility, agentic design, evaluation quality, and course readiness
-- Exports a markdown report that can be attached to a Kaggle notebook or project submission
-- Runs offline for reproducible review, while supporting Gemini for richer output
+- Produces a personalized learning path, weekly schedule, practice plan, risk review, and final report
+- Evaluates the plan across personalization, feasibility, practice quality, agentic design, and progress evaluation
+- Supports Gemini through the Google Gen AI SDK
+- Runs in deterministic offline mode for reliable demos and reproducible notebook execution
 
 ## Agent Team
 
-- Discovery Agent: frames the problem, assumptions, users, and success criteria
-- Product Strategy Agent: scopes the MVP, stretch goals, journey, and demo narrative
-- System Architect: explains workflow, state, integrations, and reliability
-- Tool Builder: documents tool-like functions and failure handling
-- Evaluation Judge: scores quality and identifies failure modes
-- Pitch Agent: creates the final presentation script
+- Learner Profile Agent: understands the learner goal, profile, level, constraints, and success criteria
+- Curriculum Planner Agent: breaks the goal into modules, prerequisites, milestones, and outcomes
+- Schedule Builder Agent: creates a weekly schedule based on time budget and duration
+- Practice Coach Agent: recommends practice tasks, review habits, and accountability checkpoints
+- Progress Evaluation Agent: checks feasibility, measurability, risks, and adaptation rules
+- Study Plan Presenter Agent: summarizes the final personalized plan and presentation script
+
+## Tool Trace
+
+- `assess_learner_profile()`
+- `build_learning_path()`
+- `create_weekly_schedule()`
+- `recommend_practice_tasks()`
+- `risk_check()`
+- `readiness_check()`
+- `export_study_plan()`
 
 ## Project Structure
 
@@ -30,7 +40,7 @@ project/
   README.md
   requirements.txt
   .env.example
-  src/ai_agents_copilot/
+  src/studyflow_ai/
     agents.py
     app.py
     cli.py
@@ -48,11 +58,11 @@ project/
 ## Quick Start
 
 ```powershell
-cd <project-folder>
+cd C:\Users\erand.kurtaliqi\Desktop\hackathon
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-streamlit run src\ai_agents_copilot\app.py
+streamlit run src\studyflow_ai\app.py
 ```
 
 ## Optional Gemini Setup
@@ -64,12 +74,12 @@ GOOGLE_API_KEY=your_google_ai_studio_key_here
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-Without `GOOGLE_API_KEY`, the app runs in deterministic demo mode.
+Without `GOOGLE_API_KEY`, StudyFlow AI runs in deterministic demo mode.
 
 ## CLI Demo
 
 ```powershell
-python -m src.ai_agents_copilot.cli --problem "Students waste time choosing the right AI project scope" --audience "Kaggle beginners" --constraint "Build in one weekend" --export course_report.md
+python -m src.studyflow_ai.cli --learning-goal "Learn AI agents and build a small study assistant" --learner-profile "Kaggle beginner with basic Python knowledge" --hours-per-week 5 --duration-weeks 4 --offline --export studyflow_report.md
 ```
 
 ## Test
@@ -78,10 +88,10 @@ python -m src.ai_agents_copilot.cli --problem "Students waste time choosing the 
 pytest
 ```
 
-## Suggested Kaggle Submission Angle
+## Suggested Kaggle Submission Text
 
-Title: **AI Agents Course Copilot**
+Title: **StudyFlow AI: A Multi-Agent System for Personalized Learning Plans**
 
-Short description:
+Description:
 
-> A multi-agent Gemini-ready assistant that helps learners convert vague AI ideas into scoped, testable, demo-ready product plans. It uses specialized agents for discovery, product strategy, architecture, tool design, evaluation, and pitching, then grades the result with a transparent scorecard and exports a Kaggle-ready report.
+> StudyFlow AI helps learners turn a learning goal into a personalized weekly study plan. It uses specialized agents for learner profiling, curriculum planning, scheduling, practice coaching, progress evaluation, and final presentation. The system demonstrates shared memory, tool-like functions, Gemini readiness, reproducible offline execution, scoring, and report generation.

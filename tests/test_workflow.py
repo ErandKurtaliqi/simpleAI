@@ -1,10 +1,10 @@
-from src.ai_agents_copilot import ProjectBrief, build_report, run_workflow, score_outputs
+from src.studyflow_ai import LearningPlanBrief, build_report, run_workflow, score_outputs
 
 
 def test_workflow_returns_all_agent_outputs() -> None:
-    brief = ProjectBrief(
-        problem="Teams need a fast way to turn rough ideas into demos.",
-        audience="course students",
+    brief = LearningPlanBrief(
+        learning_goal="Learn AI agents and build a study assistant.",
+        learner_profile="course students with basic Python knowledge",
     )
 
     outputs = run_workflow(brief, llm=None)
@@ -15,21 +15,21 @@ def test_workflow_returns_all_agent_outputs() -> None:
 
 
 def test_workflow_includes_pitch_agent() -> None:
-    brief = ProjectBrief(
-        problem="New Kaggle users need help planning their first agent app.",
-        audience="Kaggle beginners",
+    brief = LearningPlanBrief(
+        learning_goal="Create a beginner-friendly AI agents learning plan.",
+        learner_profile="Kaggle beginners",
     )
 
     outputs = run_workflow(brief, llm=None)
 
-    assert outputs[-1]["agent"] == "Pitch Agent"
+    assert outputs[-1]["agent"] == "Study Plan Presenter Agent"
     assert "Demo Script" in outputs[-1]["content"]
 
 
 def test_scorecard_and_report_are_generated() -> None:
-    brief = ProjectBrief(
-        problem="Teams need a stronger way to evaluate agent app ideas.",
-        audience="Kaggle beginners",
+    brief = LearningPlanBrief(
+        learning_goal="Learn how to evaluate AI agent study projects.",
+        learner_profile="Kaggle beginners",
     )
 
     outputs = run_workflow(brief, llm=None)
@@ -37,5 +37,5 @@ def test_scorecard_and_report_are_generated() -> None:
     report = build_report(brief, outputs)
 
     assert len(scores) == 5
-    assert "Submission Score" in report
-    assert "Evaluation Judge" in report
+    assert "Learning Plan Score" in report
+    assert "Progress Evaluation Agent" in report

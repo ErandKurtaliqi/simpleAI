@@ -1,135 +1,145 @@
-# AI Agents Course Copilot Report
+# StudyFlow AI Learning Plan Report
 
-Generated: 2026-07-01 09:23
+Generated: 2026-07-01 09:45
 
-## Brief
+## Learner Brief
 
-- Problem: Students lose time turning rough AI ideas into focused demo-ready plans
-- Audience: Kaggle beginners
-- Constraints: Buildable in a short course demo.
-- Data sources: User-provided notes and public knowledge.
-- Desired outcome: A demo-ready plan with a credible implementation path.
+- Learning goal: Learn AI agents and build a small personalized study assistant
+- Learner profile: Kaggle beginner with basic Python knowledge
+- Current level: Beginner
+- Hours per week: 5
+- Duration: 4 weeks
+- Learning style: Balanced: short lessons, practice tasks, and weekly review.
+- Known resources: No fixed resources yet.
+- Constraints: Plan must be realistic, measurable, and easy to follow.
+- Desired outcome: A personalized learning plan with weekly milestones and practice tasks.
 - Risk tolerance: Medium
 
-## Submission Score
+## Learning Plan Score
 
-Overall: 98/100 (Excellent)
+Overall: 99/100 (Excellent)
 
-- Relevance: 100/100 - Found 5/5 expected signals for relevance.
+- Personalization: 100/100 - Found 5/5 expected signals for personalization.
 - Feasibility: 95/100 - Found 4/5 expected signals for feasibility.
-- Agentic Design: 95/100 - Found 4/5 expected signals for agentic design.
-- Evaluation: 100/100 - Found 5/5 expected signals for evaluation.
-- Course Readiness: 100/100 - Found 5/5 expected signals for course readiness.
+- Practice Quality: 100/100 - Found 5/5 expected signals for practice quality.
+- Agentic Design: 100/100 - Found 5/5 expected signals for agentic design.
+- Progress Evaluation: 100/100 - Found 5/5 expected signals for progress evaluation.
 
 ## Tool Trace
 
-### clarify_brief
+### assess_learner_profile
 
-Audience: Kaggle beginners. Core problem: Students lose time turning rough AI ideas into focused demo-ready plans. Missing decisions to validate: data availability, evaluation metric, and final demo format.
+Learner: Kaggle beginner with basic Python knowledge. Goal: Learn AI agents and build a small personalized study assistant. Level: Beginner. Time: 5 hours/week for 4 weeks. Validate motivation, prior knowledge, and preferred proof of progress.
 
-### scope_mvp
+### build_learning_path
 
-MVP features: structured brief intake, multi-agent reasoning, shared memory, readiness scorecard, risk notes, and downloadable report.
+Learning path: foundations, guided practice, applied mini-project, review, and final reflection. Each stage should produce a visible artifact or measurable checkpoint.
+
+### create_weekly_schedule
+
+Allocate 20 total hours across 4 weeks: 40% learning, 40% practice, and 20% review. Keep at least one checkpoint each week.
+
+### recommend_practice_tasks
+
+Recommended tasks: concept summary, flashcard or quiz check, two applied exercises, mistake log, and one weekly explanation in the learner's own words.
 
 ### risk_check
 
-- Output may be too generic if the user brief is vague.
-- External model calls may fail without a configured API key.
-- A strong submission needs evidence of agents, tools, memory, and evaluation.
+- The plan may be too broad if the learning goal is vague.
+- The weekly workload may be unrealistic if available hours are low.
+- Progress may be hard to measure without practice artifacts or checkpoints.
 
 ### readiness_check
 
-- Agent roles: PASS (5/6 signals)
-- Tool use: PASS (4/4 signals)
-- Memory: PASS (2/3 signals)
-- Evaluation: PASS (4/4 signals)
+- Learning agents: PASS (5/6 signals)
+- Learning tools: PASS (4/4 signals)
+- Personalization: PASS (5/5 signals)
+- Progress evaluation: PASS (5/5 signals)
 - Gemini readiness: PASS (2/3 signals)
-- Reproducibility: PASS (3/3 signals)
+- Reproducibility: PASS (2/3 signals)
 
-### pitch_pack
+### export_study_plan
 
-AI Agents Course Copilot helps Kaggle beginners turn 'Students lose time turning rough AI ideas into focused demo-ready plans' into a scoped, evaluated, and presentation-ready AI agent project.
+StudyFlow AI helps Kaggle beginner with basic Python knowledge learn 'Learn AI agents and build a small personalized study assistant' through a personalized, measurable, and exportable study plan.
 
-## Discovery Agent
-
-Provider: `offline-demo`
-
-### Problem Frame
-- Core pain: Students lose time turning rough AI ideas into focused demo-ready plans
-- Primary users: Kaggle beginners
-- Desired outcome: A demo-ready plan with a credible implementation path.
-- Main assumption: users will trust the system more if every recommendation is linked to a clear rationale.
-- Success metric: a user can move from vague idea to scoped demo plan in under 10 minutes.
-- Smallest valuable demo: collect a brief, run specialized agents, produce a scorecard, and export a report.
-- Evidence to show: agent roles, tool calls, shared memory, evaluation, and reproducible output.
-
-## Product Strategy Agent
+## Learner Profile Agent
 
 Provider: `offline-demo`
 
-### Product Plan
-- MVP: brief intake, multi-agent analysis, quality scorecard, and downloadable report.
-- User journey: enter idea -> review agent outputs -> inspect risk score -> export final pitch.
-- Stretch goal: add saved project history and compare multiple solution directions.
-- Demo hook: show the same rough idea becoming a credible plan in one click.
+### Learner Profile
+- Learning goal: Learn AI agents and build a small personalized study assistant
+- Learner profile: Kaggle beginner with basic Python knowledge
+- Current level: Beginner
+- Time budget: 5 hours per week for 4 weeks.
+- Learning style: Balanced: short lessons, practice tasks, and weekly review.
+- Desired outcome: A personalized learning plan with weekly milestones and practice tasks.
+- Success metric: the learner can explain the topic, complete practice tasks, and track weekly progress.
+- Main assumption: the plan is more useful when milestones are small, measurable, and adapted to available time.
 
-## System Architect
-
-Provider: `offline-demo`
-
-### Architecture
-- Input: structured project brief with problem, audience, constraints, and data sources.
-- Orchestration: sequential specialist agents share context through a compact transcript.
-- State: each agent output becomes shared memory for the next agent and evidence for the scorecard.
-- Output: markdown sections for discovery, product, architecture, tools, evaluation, and pitch.
-- LLM layer: Gemini adapter when `GOOGLE_API_KEY` exists; deterministic fallback otherwise.
-- Reliability: offline mode keeps demos reproducible, while Gemini mode improves creativity and depth.
-- Traceability: each section can be tied back to a role, a tool-like function, or a scorecard signal.
-
-## Tool Builder
+## Curriculum Planner Agent
 
 Provider: `offline-demo`
 
-### Proposed Tools
-- `clarify_brief(problem, audience)`: extracts assumptions and missing decisions.
-- `scope_mvp(constraints)`: converts constraints into a buildable feature list.
-- `agent_memory_update(agent_output)`: stores useful context for later agents.
-- `risk_check(plan)`: flags vague claims, missing data, and demo failure points.
-- `score_submission(outputs)`: rates relevance, feasibility, specificity, and demo strength.
-- `readiness_check(outputs)`: verifies agents, tools, memory, evaluation, Gemini setup, and reproducibility.
-- `pitch_pack(outputs)`: turns agent outputs into a 60-second presentation script.
+### Learning Path
+- Week 1: build foundations for "Learn AI agents and build a small personalized study assistant" and collect baseline notes.
+- Week 2: study core concepts and complete guided practice.
+- Week 3: apply the concepts in a small learner-owned project or exercise set.
+- Week 4+: review weak areas, increase difficulty, and prepare a final summary.
+- Milestone design: every week ends with one visible artifact, quiz, or reflection.
 
-## Evaluation Judge
+## Schedule Builder Agent
 
 Provider: `offline-demo`
 
-### Evaluation Scorecard
-- Relevance: every recommendation must reference the user brief.
-- Feasibility: each feature should be buildable within the stated constraints.
-- Specificity: avoid generic advice; require named inputs, outputs, risks, and next actions.
-- Agentic quality: the project must show multiple roles, shared state, tool-like functions, and evaluation.
-- Demo reliability: fallback mode must still produce complete output without network access.
-- Readiness: final report should explicitly show how agents, tools, memory, and evaluation are used.
+### Weekly Schedule
+- Total study budget: 20 hours.
+- Weekly pattern: 40% learning, 40% practice, 20% review and reflection.
+- Suggested cadence: 3 focused sessions per week, plus one short checkpoint.
+- Adaptation rule: if practice tasks take too long, reduce new content before reducing review.
+- Shared memory: each agent output becomes context for the next agent and evidence for the final report.
+- Gemini readiness: the same workflow can use Gemini when an API key is configured, or offline mode for reproducible demos.
+
+## Practice Coach Agent
+
+Provider: `offline-demo`
+
+### Practice Plan
+- Start each week with one concept map or short summary.
+- Complete two practice tasks before moving to advanced material.
+- Keep a mistake log with cause, fix, and retry date.
+- End each week with a self-check: explain, apply, and reflect.
+- Use small deliverables to make progress visible instead of relying only on reading time.
+- Tool-supported actions: `assess_learner_profile`, `build_learning_path`, `create_weekly_schedule`, `recommend_practice_tasks`, and `risk_check`.
+
+## Progress Evaluation Agent
+
+Provider: `offline-demo`
+
+### Progress Evaluation
+- Personalization: plan must use goal, level, time budget, duration, and learning style.
+- Feasibility: weekly workload must fit the available hours.
+- Measurability: every milestone needs an artifact, quiz, practice task, or reflection.
+- Adaptability: weak areas should trigger review before new content.
+- Reliability: offline mode must still produce a complete learning plan without network access.
 
 ### Failure Modes
-- Generic output that could fit any project.
-- No measurable success criteria.
-- Unclear handoff between agents.
-- No explanation of how quality is judged.
+- A plan that is too broad for the duration.
+- Too much passive reading and not enough practice.
+- No weekly proof of progress.
+- No adaptation when the learner falls behind.
 
-## Pitch Agent
+## Study Plan Presenter Agent
 
 Provider: `offline-demo`
 
-### Pitch
-AI Agents Course Copilot helps Kaggle beginners transform "Students lose time turning rough AI ideas into focused demo-ready plans" into a focused product plan.
-The demo shows a team of agents framing the problem, prioritizing an MVP, designing the architecture,
-proposing tools, judging quality, and producing a final pitch. It is practical, explainable,
-and runnable even without an API key.
+### Final StudyFlow Plan Summary
+StudyFlow AI helps Kaggle beginner with basic Python knowledge build a personalized plan for "Learn AI agents and build a small personalized study assistant".
+The system uses specialized agents to understand the learner, design the curriculum, build a weekly schedule,
+recommend practice tasks, evaluate progress, and export a final learning plan.
 
 ### Demo Script
-1. Enter the project brief.
+1. Enter the learning goal, level, time budget, duration, and learning style.
 2. Run the agent team.
-3. Show how each specialist improves the plan.
-4. Show the quality scorecard and risk notes.
-5. End with the exported report as the submission artifact.
+3. Show the personalized learning path and weekly schedule.
+4. Show the practice plan, scorecard, and risk notes.
+5. End with the exported study plan report.
